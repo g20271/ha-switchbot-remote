@@ -208,8 +208,7 @@ class SwitchbotRemoteMediaPlayer(MediaPlayerEntity, RestoreEntity):
             return
 
         self._source = "Channel {}".format(media_id)
-        for digit in media_id:
-            await self.send_command("SetChannel", digit, True)
+        await self.send_command("SetChannel", media_id)
         self.async_write_ha_state()
 
     @callback
